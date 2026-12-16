@@ -53,7 +53,7 @@
     "debug": "^4.4.3",
     "fs-extra": "^8.1.0",
     "hypar": "~0.1.0",
-    "node-titanium-sdk": "^3.0.1",
+    "node-titanium-sdk": "^3.2.2",
     "shelljs": "^0.10.0",
     "win-fork": "~1.1.1"
   },

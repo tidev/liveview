@@ -174,8 +174,17 @@ exports.init = function (logger, config, cli) {
 		});
 
 		domain.run(function () {
+			const fport = cli.argv['liveview-fport'] || 8324;
+			const token = server.killToken(fport);
 			http
-				.get('http://localhost:8324/kill', function () {})
+				.get({
+					host: 'localhost',
+					port: fport,
+					path: '/kill',
+					headers: token ? { 'x-liveview-token': token } : {}
+				}, function (res) {
+					res.resume();
+				})
 				.on('error', function () {})
 				.on('data', function () {})
 				.on('close', function () {
